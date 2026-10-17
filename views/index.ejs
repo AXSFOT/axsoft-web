@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Axsoft — Soluciones Digitales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230F1720%27/%3E%3Crect x=%279%27 y=%279%27 width=%2714%27 height=%2714%27 rx=%273%27 fill=%27%233D6BFF%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="bg-fx">
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+  <svg class="bg-lines" viewBox="0 0 1080 900" preserveAspectRatio="none">
+    <path d="M0 120 L380 120 L420 160 L1080 160"/>
+    <path d="M1080 420 L700 420 L660 460 L0 460"/>
+    <path d="M0 700 L300 700 L340 740 L1080 740"/>
+  </svg>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="sq"></span>Axsoft</div>
+    <nav class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#sobre">Sobre Axsoft</a>
+      <a href="#proyecto">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#contacto" class="nav-cta">Hablemos</a>
+    <a href="#contacto" class="nav-mobile">Contacto</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal reveal-1">
+      <h1>La tecnología que <b>impulsa</b> tu negocio.</h1>
+      <p>Desarrollamos sistemas, páginas web y catálogos digitales a medida para emprendedores, comercios y empresas de Catamarca que quieren crecer con tecnología real.</p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33C8.51 21.53 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+          Contanos tu proyecto
+        </a>
+        <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+      </div>
+    </div>
+    <div class="term reveal reveal-2">
+      <div class="cube-wrap" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="term-bar"><span></span><span></span><span></span></div>
+      <div class="term-body mono">
+        <div class="term-line">$ axsoft init <b>mi-negocio</b></div>
+        <div class="term-line">→ analizando necesidades...</div>
+        <div class="term-line">→ diseñando sistema a medida...</div>
+        <div class="term-out">✓ listo para crecer<span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stack" aria-label="Tecnologías con las que trabajamos">
+  <div class="stack-track">
+    <% for (var r = 0; r < 2; r++) { %>
+      <span class="chip"><b>◆</b> Node.js</span><span class="chip"><b>◆</b> Express</span><span class="chip"><b>◆</b> SQLite</span>
+      <span class="chip"><b>◆</b> HTML · CSS · JS</span><span class="chip"><b>◆</b> Nginx</span><span class="chip"><b>◆</b> PM2</span>
+      <span class="chip"><b>◆</b> Facturación electrónica</span><span class="chip"><b>◆</b> Sistemas a medida</span>
+    <% } %>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span>Servicios</span>
+      <h2>Cuatro formas de digitalizar tu negocio</h2>
+      <p>Elegís lo que necesitás hoy; el sistema queda listo para sumar más adelante.</p>
+    </div>
+    <div class="serv-grid">
+      <div class="serv-card feat card3d tilt" data-delay="110">
+        <div>
+          <div class="serv-num">01</div>
+          <h3>Sistemas a medida</h3>
+          <p>Gestión, punto de venta y plataformas adaptadas a cómo trabaja realmente tu negocio, no al revés.</p>
+        </div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+      </div>
+      <div class="serv-card card3d tilt" data-delay="220">
+        <div class="serv-num">02</div>
+        <h3>Diseño y desarrollo web</h3>
+        <p>Páginas modernas y responsivas, pensadas para celular primero.</p>
+      </div>
+      <div class="serv-card card3d tilt" data-delay="330">
+        <div class="serv-num">03</div>
+        <h3>Catálogos digitales</h3>
+        <p>Mostrá tus productos y servicios online y llegá a más clientes.</p>
+      </div>
+      <div class="serv-card card3d tilt" data-delay="440">
+        <div class="serv-num">04</div>
+        <h3>Automatización</h3>
+        <p>Herramientas que simplifican tareas repetitivas y ordenan procesos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span>Proceso</span>
+      <h2>Cómo trabajamos</h2>
+      <p>Simple y sin vueltas: de la charla inicial a tu sistema funcionando.</p>
+    </div>
+    <div class="steps">
+      <div class="step card3d tilt" data-delay="100"><div class="step-n">01</div><h3>Charlamos</h3><p>Nos contás cómo trabajás hoy y qué querés mejorar. Sin tecnicismos.</p></div>
+      <div class="step card3d tilt" data-delay="220"><div class="step-n">02</div><h3>Diseñamos</h3><p>Armamos la propuesta a medida de tu negocio y la validamos con vos.</p></div>
+      <div class="step card3d tilt" data-delay="340"><div class="step-n">03</div><h3>Desarrollamos</h3><p>Construimos el sistema o la web y te vamos mostrando los avances.</p></div>
+      <div class="step card3d tilt" data-delay="460"><div class="step-n">04</div><h3>Acompañamos</h3><p>Lo ponemos en marcha, te capacitamos y seguimos disponibles.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap sobre">
+    <div class="s-head reveal reveal-1" style="margin-bottom:0;">
+      <span>Sobre Axsoft</span>
+      <h2>Nacido en Catamarca, para negocios reales</h2>
+    </div>
+    <div class="reveal reveal-2">
+      <p>En <strong>Axsoft</strong> creemos que la tecnología es una herramienta fundamental para crecer, innovar y transformar la manera de trabajar.</p>
+      <p>Somos un emprendimiento tecnológico enfocado en crear soluciones digitales que respondan a las necesidades reales de emprendedores, comercios y empresas: sistemas, páginas web, catálogos digitales y herramientas personalizadas, combinando innovación, creatividad y tecnología para convertir ideas en soluciones concretas.</p>
+      <p>Nuestro propósito es acercar la tecnología a los negocios, simplificar procesos y ayudar a cada cliente a dar el siguiente paso hacia la transformación digital.</p>
+      <p class="claim">Axsoft. Transformamos ideas en soluciones digitales.</p>
+    </div>
+  </div>
+</section>
+
+<section id="proyecto">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span>Proyectos</span>
+      <h2>Lo que fuimos construyendo</h2>
+    </div>
+    <% if (!projects || projects.length === 0) { %>
+      <div class="proj-grid">
+        <div class="proj card3d" data-delay="80">
+          <div>
+            <div class="proj-tag">// axsoft-gestion</div>
+            <h3>Sistema de gestión para comercios</h3>
+            <p>Plataforma propia desplegada para distintos clientes: facturación electrónica, control de stock y ventas en un solo lugar.</p>
+            <ul class="proj-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Facturación electrónica integrada</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Control de stock e inventario</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Un sistema, distintos clientes</li>
+            </ul>
+          </div>
+          <div class="proj-stat"><b>+1</b><span>sistema en producción, mismo código y base de datos separada por cliente</span></div>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="proj-grid">
+        <% projects.forEach(function(p, i) { %>
+          <div class="proj card3d" data-delay="<%= (i % 4) * 110 %>">
+            <div>
+              <% if (p.image) { %><img class="proj-img" src="<%= p.image %>" alt="<%= p.title %>"><% } %>
+              <% if (p.tag) { %><div class="proj-tag">// <%= p.tag %></div><% } %>
+              <h3><%= p.title %></h3>
+              <% if (p.description) { %><p><%= p.description %></p><% } %>
+              <% if (p.tags) { %>
+                <ul class="proj-list">
+                  <% p.tags.split(',').map(function(t){ return t.trim(); }).filter(Boolean).forEach(function(t) { %>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> <%= t %></li>
+                  <% }); %>
+                </ul>
+              <% } %>
+            </div>
+            <% if (p.stat || p.stat_label) { %>
+              <div class="proj-stat"><b><%= p.stat || '✓' %></b><span><%= p.stat_label || '' %></span></div>
+            <% } %>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<% if (clients && clients.length) {
+     var reps = Math.max(1, Math.ceil(8 / clients.length));
+     var dur = Math.max(20, clients.length * reps * 3.2);
+%>
+<section id="clientes" class="clients-sec">
+  <div class="wrap">
+    <div class="s-head reveal" style="margin-bottom:30px;">
+      <span>Clientes</span>
+      <h2>Confían en nuestro trabajo</h2>
+    </div>
+  </div>
+  <div class="logos reveal reveal-1">
+    <div class="logos-track" style="--dur:<%= dur %>s">
+      <% for (var half = 0; half < 2; half++) { %>
+        <div class="logos-half" <% if (half === 1) { %>aria-hidden="true"<% } %>>
+          <% for (var r = 0; r < reps; r++) { clients.forEach(function(c) { %>
+            <% if (c.url) { %><a class="logo-card" href="<%= c.url %>" target="_blank" rel="noopener noreferrer" title="<%= c.name %>"><% } else { %><div class="logo-card" title="<%= c.name %>"><% } %>
+              <% if (c.logo) { %><img src="<%= c.logo %>" alt="<%= c.name %>" loading="lazy"><% } else { %><span><%= c.name %></span><% } %>
+            <% if (c.url) { %></a><% } else { %></div><% } %>
+          <% }); } %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="contact card3d">
+      <h2>¿Listo para digitalizar tu negocio?</h2>
+      <p>Contanos tu idea y te asesoramos sin compromiso.</p>
+      <a href="https://wa.me/5493834755724" target="_blank" class="wa-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33C8.51 21.53 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.15c-.22.62-1.29 1.19-1.78 1.23-.46.04-.9.2-3.04-.63-2.58-1-4.2-3.63-4.33-3.8-.13-.17-1.03-1.37-1.03-2.62 0-1.24.65-1.85.88-2.1.22-.25.5-.3.66-.3l.48.01c.15.01.36-.06.56.43.22.54.75 1.86.82 2 .07.13.11.29.02.46-.09.17-.13.28-.26.43-.13.15-.28.34-.4.46-.13.13-.27.27-.12.53.15.26.68 1.12 1.46 1.82 1 .89 1.85 1.17 2.11 1.3.26.13.41.11.56-.07.15-.18.65-.76.82-1.02.17-.26.34-.21.56-.13.22.09 1.42.67 1.67.79.24.13.4.19.46.3.06.11.06.62-.16 1.24z"/></svg>
+        Escribir por WhatsApp
+      </a>
+      <div class="contact-meta">
+        <a href="mailto:axsoft.solutions@gmail.com">axsoft.solutions@gmail.com</a>
+        <a href="https://instagram.com/axsoft.solutions" target="_blank">@axsoft.solutions</a>
+        <span>Catamarca, Argentina</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Axsoft — Soluciones Digitales</footer>
+
+<script src="/js/main.js"></script>
+
+</body>
+</html>

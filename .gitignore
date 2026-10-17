@@ -1,0 +1,6 @@
+node_modules/
+.env
+db/database.sqlite
+db/database.sqlite-*
+public/uploads/*
+!public/uploads/.gitkeep

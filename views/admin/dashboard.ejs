@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel de proyectos — Axsoft</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1720;--panel:#16212C;--panel2:#1C2A37;--ink:#EAF1F6;--mute:#7C92A3;--line:rgba(234,241,246,.1);--blue:#3D6BFF;--red:#F16A6A;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}
+h1,h3{font-family:'Space Grotesk',sans-serif;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 70px;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;flex-wrap:wrap;gap:10px;}
+.topbar h1{font-size:21px;}
+.topbar p{color:var(--mute);font-size:13px;}
+.topbar .links{display:flex;gap:8px;align-items:center;}
+.topbar a,.logout{font-size:13px;color:var(--mute);border:1px solid var(--line);padding:8px 14px;border-radius:8px;text-decoration:none;}
+.topbar a:hover,.logout:hover{color:var(--ink);}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:26px;}
+.panel h3{font-size:15px;margin-bottom:16px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:600px){.row2{grid-template-columns:1fr;}}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:12px;color:var(--mute);margin-bottom:6px;}
+.field input,.field textarea{width:100%;padding:11px 13px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:13.5px;font-family:inherit;}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);}
+.field textarea{min-height:70px;resize:vertical;}
+.field input[type="file"]{padding:8px;}
+.save-btn{margin-top:10px;padding:11px 22px;background:var(--blue);color:#fff;border-radius:9px;font-weight:600;font-size:13.5px;}
+.list{display:flex;flex-direction:column;gap:12px;}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+.item img,.item .ph{width:58px;height:58px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--panel2);}
+.item .meta{flex:1;min-width:160px;}
+.item b{font-size:14px;}
+.item span{display:block;color:var(--mute);font-size:12.5px;margin-top:2px;}
+.item-actions{display:flex;gap:6px;flex-shrink:0;}
+.icon-btn{width:32px;height:32px;border-radius:8px;background:var(--panel2);display:flex;align-items:center;justify-content:center;color:var(--ink);}
+.icon-btn:hover{background:rgba(61,107,255,.2);}
+.icon-btn.del:hover{background:rgba(241,106,106,.2);color:var(--red);}
+.clients-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:6px;}
+.client{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;}
+.client .tile{background:#F4FCFB;border-radius:8px;height:70px;display:flex;align-items:center;justify-content:center;padding:8px;margin-bottom:10px;}
+.client .tile img{max-width:100%;max-height:100%;object-fit:contain;}
+.client .tile span{color:#243C4C;font-weight:600;font-size:13px;}
+.client b{display:block;font-size:13px;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.client .item-actions{justify-content:center;}
+.tabs{display:flex;gap:8px;margin-bottom:22px;}
+.tabs a{font-size:13px;color:var(--mute);border:1px solid var(--line);padding:8px 16px;border-radius:99px;text-decoration:none;}
+.tabs a:hover{color:var(--ink);border-color:var(--blue);}
+html{scroll-behavior:smooth;}
+.empty{color:var(--mute);font-size:13.5px;padding:30px;text-align:center;}
+form.inline{display:inline;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div><h1>Proyectos</h1><p>Hola <%= username %>. Lo que cargues se muestra en la web pública.</p></div>
+      <div class="links">
+        <a href="/" target="_blank">Ver web</a>
+        <form class="inline" method="POST" action="/admin/logout"><button class="logout" type="submit">Cerrar sesión</button></form>
+      </div>
+    </div>
+
+    <div class="tabs"><a href="#proyectos">Proyectos</a><a href="#clientes">Clientes (carrusel de logos)</a></div>
+
+    <div class="panel" id="proyectos">
+      <h3>Nuevo proyecto</h3>
+      <form method="POST" action="/admin/projects" enctype="multipart/form-data">
+        <div class="field"><label>Nombre del proyecto</label><input type="text" name="title" placeholder="Ej: Sistema de turnos para peluquería" required></div>
+        <div class="row2">
+          <div class="field"><label>Etiqueta corta (aparece como // axsoft-x)</label><input type="text" name="tag" placeholder="axsoft-turnos"></div>
+          <div class="field"><label>Dato destacado</label><input type="text" name="stat" placeholder="+30"></div>
+        </div>
+        <div class="field"><label>Descripción corta</label><textarea name="description" placeholder="Qué hace el sistema, para quién..."></textarea></div>
+        <div class="row2">
+          <div class="field"><label>Características (separadas por coma)</label><input type="text" name="tags" placeholder="Agenda online, Recordatorios, Panel admin"></div>
+          <div class="field"><label>Texto del dato destacado</label><input type="text" name="statLabel" placeholder="turnos agendados por semana"></div>
+        </div>
+        <div class="field"><label>Foto / captura (jpg, png, webp, hasta 4MB)</label><input type="file" name="image" accept="image/*"></div>
+        <button class="save-btn" type="submit">Guardar proyecto</button>
+      </form>
+    </div>
+
+    <h3 style="font-size:15px;margin-bottom:14px;color:var(--mute);">Proyectos cargados</h3>
+    <div class="list">
+      <% if (!projects || projects.length === 0) { %>
+        <div class="empty">Todavía no cargaste proyectos. Mientras tanto la web muestra el caso de AxSoft Gestión.</div>
+      <% } else { %>
+        <% projects.forEach(function(p, i) { %>
+          <div class="item">
+            <% if (p.image) { %><img src="<%= p.image %>" alt=""><% } else { %><div class="ph"></div><% } %>
+            <div class="meta"><b><%= p.title %></b><span><%= p.description || 'Sin descripción' %></span></div>
+            <div class="item-actions">
+              <% if (i > 0) { %>
+                <form class="inline" method="POST" action="/admin/projects/<%= p.id %>/move"><input type="hidden" name="dir" value="up"><button class="icon-btn" title="Subir" type="submit">↑</button></form>
+              <% } %>
+              <% if (i < projects.length - 1) { %>
+                <form class="inline" method="POST" action="/admin/projects/<%= p.id %>/move"><input type="hidden" name="dir" value="down"><button class="icon-btn" title="Bajar" type="submit">↓</button></form>
+              <% } %>
+              <button class="icon-btn" title="Editar" type="button" onclick="toggleEdit(<%= p.id %>)">✎</button>
+              <form class="inline" method="POST" action="/admin/projects/<%= p.id %>/delete" onsubmit="return confirm('¿Eliminar este proyecto?');">
+                <button class="icon-btn del" title="Eliminar" type="submit">✕</button>
+              </form>
+            </div>
+          </div>
+          <div class="panel" id="edit-<%= p.id %>" style="display:none;">
+            <h3>Editar proyecto</h3>
+            <form method="POST" action="/admin/projects/<%= p.id %>" enctype="multipart/form-data">
+              <div class="field"><label>Nombre del proyecto</label><input type="text" name="title" value="<%= p.title %>" required></div>
+              <div class="row2">
+                <div class="field"><label>Etiqueta corta</label><input type="text" name="tag" value="<%= p.tag || '' %>"></div>
+                <div class="field"><label>Dato destacado</label><input type="text" name="stat" value="<%= p.stat || '' %>"></div>
+              </div>
+              <div class="field"><label>Descripción corta</label><textarea name="description"><%= p.description || '' %></textarea></div>
+              <div class="row2">
+                <div class="field"><label>Características (coma)</label><input type="text" name="tags" value="<%= p.tags || '' %>"></div>
+                <div class="field"><label>Texto del dato destacado</label><input type="text" name="statLabel" value="<%= p.stat_label || '' %>"></div>
+              </div>
+              <div class="field"><label>Reemplazar foto (opcional)</label><input type="file" name="image" accept="image/*"></div>
+              <button class="save-btn" type="submit">Guardar cambios</button>
+            </form>
+          </div>
+        <% }); %>
+      <% } %>
+    </div>
+
+    <h1 id="clientes" style="font-size:21px;margin:46px 0 6px;">Clientes</h1>
+    <p style="color:var(--mute);font-size:13px;margin-bottom:22px;">Los logos se muestran en un carrusel en la web, bajo "Confían en nosotros". Si no cargás ninguno, esa sección no aparece.</p>
+
+    <div class="panel">
+      <h3>Nuevo cliente</h3>
+      <form method="POST" action="/admin/clients" enctype="multipart/form-data">
+        <div class="row2">
+          <div class="field"><label>Nombre del cliente / marca</label><input type="text" name="name" placeholder="Ej: Ferretería Medina" required></div>
+          <div class="field"><label>Link (opcional)</label><input type="text" name="url" placeholder="instagram.com/ferreteriamedina"></div>
+        </div>
+        <div class="field"><label>Logo (PNG con fondo transparente es lo ideal; jpg, png o webp, hasta 4MB)</label><input type="file" name="image" accept="image/png,image/jpeg,image/webp"></div>
+        <button class="save-btn" type="submit">Agregar cliente</button>
+      </form>
+    </div>
+
+    <% if (!clients || clients.length === 0) { %>
+      <div class="empty">Todavía no cargaste clientes.</div>
+    <% } else { %>
+      <div class="clients-grid">
+        <% clients.forEach(function(c, i) { %>
+          <div class="client">
+            <div class="tile"><% if (c.logo) { %><img src="<%= c.logo %>" alt="<%= c.name %>"><% } else { %><span><%= c.name %></span><% } %></div>
+            <b title="<%= c.name %>"><%= c.name %></b>
+            <div class="item-actions">
+              <% if (i > 0) { %><form class="inline" method="POST" action="/admin/clients/<%= c.id %>/move"><input type="hidden" name="dir" value="left"><button class="icon-btn" title="Mover antes" type="submit">←</button></form><% } %>
+              <% if (i < clients.length - 1) { %><form class="inline" method="POST" action="/admin/clients/<%= c.id %>/move"><input type="hidden" name="dir" value="right"><button class="icon-btn" title="Mover después" type="submit">→</button></form><% } %>
+              <form class="inline" method="POST" action="/admin/clients/<%= c.id %>/delete" onsubmit="return confirm('¿Quitar este cliente?');"><button class="icon-btn del" title="Quitar" type="submit">✕</button></form>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+  <script>
+    function toggleEdit(id){
+      var el = document.getElementById('edit-' + id);
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>
