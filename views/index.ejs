@@ -1,210 +1,415 @@
-<!DOCTYPE html>
-<html lang="es">
+<%
+  var WA_NUM = '5493834755724';
+  var wa = function (t) { return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(t); };
+  settings = (typeof settings !== 'undefined' && settings) ? settings : { anota_destacado: '1', anota_url: '', anota_precio: '5.999' };
+  var destacado = settings.anota_destacado === '1';
+  projects = (typeof projects !== 'undefined' && projects) ? projects : [];
+  clients = (typeof clients !== 'undefined' && clients) ? clients : [];
+%><!DOCTYPE html>
+<html lang="es" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Axsoft — Soluciones Digitales</title>
+<title>Axsoft · Sistemas, webs y automatizaciones para tu negocio</title>
+<meta name="description" content="Axsoft hace sistemas de gestión, páginas web, apps y automatizaciones con abono mensual. Axsoft Gestión, Axof Agencias, Axof Cuentas, AxoFood y Anotá. Catamarca, Argentina.">
+<meta name="theme-color" content="#F4F6FA">
+<meta property="og:title" content="Axsoft · Si es con tecnología, lo hacemos">
+<meta property="og:description" content="Sistemas, páginas web, apps y automatizaciones para tu negocio, con abono mensual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230F1720%27/%3E%3Crect x=%279%27 y=%279%27 width=%2714%27 height=%2714%27 rx=%273%27 fill=%27%233D6BFF%27/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/img/axsoft-icon-64.png">
+<link rel="apple-touch-icon" href="/img/axsoft-icon-192.png">
+<meta property="og:image" content="/img/axsoft-icon-512.png">
 <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Ir al contenido</a>
 
-<div class="bg-fx">
-  <div class="bg-grid"></div>
-  <div class="bg-glow g1"></div>
-  <div class="bg-glow g2"></div>
-  <svg class="bg-lines" viewBox="0 0 1080 900" preserveAspectRatio="none">
-    <path d="M0 120 L380 120 L420 160 L1080 160"/>
-    <path d="M1080 420 L700 420 L660 460 L0 460"/>
-    <path d="M0 700 L300 700 L340 740 L1080 740"/>
-  </svg>
-</div>
-
-<header>
-  <div class="wrap nav">
-    <div class="logo"><span class="sq"></span>Axsoft</div>
-    <nav class="nav-links">
-      <a href="#servicios">Servicios</a>
-      <a href="#proceso">Proceso</a>
-      <a href="#sobre">Sobre Axsoft</a>
-      <a href="#proyecto">Proyectos</a>
-      <a href="#contacto">Contacto</a>
+<header class="top" data-top>
+  <div class="wrap top-in">
+    <a href="#inicio" class="logo" aria-label="Axsoft, inicio">
+      <img class="logo-mark" src="/img/axsoft-icon-64.png" alt="" width="32" height="32">axsoft
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <% if (destacado) { %><a href="#anota">Anotá</a><% } %>
+      <a href="#gestion">Gestión</a>
+      <a href="#agencias">Agencias</a>
+      <a href="#axofood">AxoFood</a>
+      <% if (!destacado) { %><a href="#anota">Anotá</a><% } %>
+      <a href="#medida">A medida</a>
+      <a href="#abono">Armá tu abono</a>
+      <a href="#contacto" class="nav-cta">Hablemos</a>
     </nav>
-    <a href="#contacto" class="nav-cta">Hablemos</a>
-    <a href="#contacto" class="nav-mobile">Contacto</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu><span></span><span></span><b class="sr">Menú</b></button>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="reveal reveal-1">
-      <h1>La tecnología que <b>impulsa</b> tu negocio.</h1>
-      <p>Desarrollamos sistemas, páginas web y catálogos digitales a medida para emprendedores, comercios y empresas de Catamarca que quieren crecer con tecnología real.</p>
-      <div class="hero-actions">
-        <a href="#contacto" class="btn btn-primary">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33C8.51 21.53 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
-          Contanos tu proyecto
-        </a>
-        <a href="#servicios" class="btn btn-outline">Ver servicios</a>
-      </div>
+<main id="main">
+
+<!-- ===================== PORTADA ===================== -->
+<section id="inicio" class="hero" data-theme="light" aria-labelledby="hero-t">
+  <div class="pit" data-pit aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <% if (destacado) { %>
+      <a href="#anota" class="announce"><span class="announce-dot"></span>Nuevo: Anotá, tus gastos y tu agenda con la voz</a>
+    <% } %>
+    <h1 id="hero-t" class="hero-t" data-drop>Si es con tecnología, lo hacemos.</h1>
+    <p class="hero-sub">Sistemas de gestión, páginas web, apps y automatizaciones para tu negocio, tu emprendimiento o tu perfil profesional. Todo con abono mensual: lo armamos, lo mantenemos y crece con vos.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="<%= wa('Hola Axsoft! Quiero contarles mi idea') %>" target="_blank" rel="noopener">Contanos tu idea</a>
+      <a class="btn btn-line" href="#sistemas">Ver los sistemas</a>
     </div>
-    <div class="term reveal reveal-2">
-      <div class="cube-wrap" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="term-bar"><span></span><span></span><span></span></div>
-      <div class="term-body mono">
-        <div class="term-line">$ axsoft init <b>mi-negocio</b></div>
-        <div class="term-line">→ analizando necesidades...</div>
-        <div class="term-line">→ diseñando sistema a medida...</div>
-        <div class="term-out">✓ listo para crecer<span class="cursor"></span></div>
-      </div>
-    </div>
+  </div>
+  <div class="hero-foot wrap">
+    <p class="hint">Arrastrá las piezas. Tocá una para ir a ese sistema.</p>
+    <button class="more" type="button" data-more>Tirar más piezas</button>
   </div>
 </section>
 
-<div class="stack" aria-label="Tecnologías con las que trabajamos">
-  <div class="stack-track">
-    <% for (var r = 0; r < 2; r++) { %>
-      <span class="chip"><b>◆</b> Node.js</span><span class="chip"><b>◆</b> Express</span><span class="chip"><b>◆</b> SQLite</span>
-      <span class="chip"><b>◆</b> HTML · CSS · JS</span><span class="chip"><b>◆</b> Nginx</span><span class="chip"><b>◆</b> PM2</span>
-      <span class="chip"><b>◆</b> Facturación electrónica</span><span class="chip"><b>◆</b> Sistemas a medida</span>
-    <% } %>
+<div class="band" aria-hidden="true">
+  <div class="band-track">
+    <% for (var r = 0; r < 2; r++) { %><span>Sistemas de gestión</span><i></i><span>Facturación electrónica</span><i></i><span>Páginas web</span><i></i><span>Tiendas online</span><i></i><span>Automatizaciones</span><i></i><span>Apps para el celular</span><i></i><span>Catálogos digitales</span><i></i><span>Carta QR</span><i></i><% } %>
   </div>
 </div>
 
-<section id="servicios">
+<div id="sistemas" class="sistemas-head wrap" data-theme="light">
+  <h2 class="big">Cinco sistemas listos para usar.</h2>
+  <p class="lead">Cada uno con su color, como lo vas a ver todos los días. Elegí el de tu rubro o combinalos.</p>
+  <ul class="sys-index">
+    <li><a href="#anota" style="--c:#5B4BFF">Anotá<small>Gastos y agenda por voz</small></a></li>
+    <li><a href="#gestion" style="--c:#1B4FD8">Axsoft Gestión<small>Comercios y distribuidoras</small></a></li>
+    <li><a href="#agencias" style="--c:#C1121F">Axof Agencias<small>Concesionarias de autos</small></a></li>
+    <li><a href="#cuentas" style="--c:#14161A">Axof Cuentas<small>Cuentas corrientes de agencias</small></a></li>
+    <li><a href="#axofood" style="--c:#0E9F8E">AxoFood<small>Restaurantes y mostrador</small></a></li>
+  </ul>
+</div>
+
+<% if (destacado) { %><%- include('partials/anota', { settings: settings, wa: wa, destacado: destacado }) %><% } %>
+
+<!-- ===================== AXSOFT GESTIÓN ===================== -->
+<section id="gestion" class="sec sys" data-theme="gestion" aria-labelledby="gestion-t">
   <div class="wrap">
-    <div class="s-head reveal">
-      <span>Servicios</span>
-      <h2>Cuatro formas de digitalizar tu negocio</h2>
-      <p>Elegís lo que necesitás hoy; el sistema queda listo para sumar más adelante.</p>
+    <div class="sys-head">
+      <div class="sys-brand"><span class="mark mark-gestion" aria-hidden="true"></span><span>Axsoft Gestión</span></div>
+      <h2 id="gestion-t" class="sys-title">Vendé, facturá y controlá tu stock. Sea el rubro que sea.</h2>
     </div>
-    <div class="serv-grid">
-      <div class="serv-card feat card3d tilt" data-delay="110">
-        <div>
-          <div class="serv-num">01</div>
-          <h3>Sistemas a medida</h3>
-          <p>Gestión, punto de venta y plataformas adaptadas a cómo trabaja realmente tu negocio, no al revés.</p>
+
+    <div class="pos-wrap">
+      <div class="pos-controls">
+        <p class="ctl-label" id="rubro-l">Elegí tu rubro y mirá cómo queda</p>
+        <div class="chips" role="radiogroup" aria-labelledby="rubro-l" data-rubros>
+          <button type="button" role="radio" aria-checked="true" data-r="kiosco">Kiosco</button>
+          <button type="button" role="radio" aria-checked="false" data-r="almacen">Almacén</button>
+          <button type="button" role="radio" aria-checked="false" data-r="ferreteria">Ferretería</button>
+          <button type="button" role="radio" aria-checked="false" data-r="polirrubro">Polirrubro</button>
+          <button type="button" role="radio" aria-checked="false" data-r="ropa">Ropa</button>
+          <button type="button" role="radio" aria-checked="false" data-r="libreria">Librería</button>
         </div>
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <label class="switch">
+          <input type="checkbox" data-distri>
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span><b>Modo distribuidora</b><small>Listas mayoristas, remitos, pedidos y proveedores</small></span>
+        </label>
       </div>
-      <div class="serv-card card3d tilt" data-delay="220">
-        <div class="serv-num">02</div>
-        <h3>Diseño y desarrollo web</h3>
-        <p>Páginas modernas y responsivas, pensadas para celular primero.</p>
-      </div>
-      <div class="serv-card card3d tilt" data-delay="330">
-        <div class="serv-num">03</div>
-        <h3>Catálogos digitales</h3>
-        <p>Mostrá tus productos y servicios online y llegá a más clientes.</p>
-      </div>
-      <div class="serv-card card3d tilt" data-delay="440">
-        <div class="serv-num">04</div>
-        <h3>Automatización</h3>
-        <p>Herramientas que simplifican tareas repetitivas y ordenan procesos.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section id="proceso">
-  <div class="wrap">
-    <div class="s-head reveal">
-      <span>Proceso</span>
-      <h2>Cómo trabajamos</h2>
-      <p>Simple y sin vueltas: de la charla inicial a tu sistema funcionando.</p>
-    </div>
-    <div class="steps">
-      <div class="step card3d tilt" data-delay="100"><div class="step-n">01</div><h3>Charlamos</h3><p>Nos contás cómo trabajás hoy y qué querés mejorar. Sin tecnicismos.</p></div>
-      <div class="step card3d tilt" data-delay="220"><div class="step-n">02</div><h3>Diseñamos</h3><p>Armamos la propuesta a medida de tu negocio y la validamos con vos.</p></div>
-      <div class="step card3d tilt" data-delay="340"><div class="step-n">03</div><h3>Desarrollamos</h3><p>Construimos el sistema o la web y te vamos mostrando los avances.</p></div>
-      <div class="step card3d tilt" data-delay="460"><div class="step-n">04</div><h3>Acompañamos</h3><p>Lo ponemos en marcha, te capacitamos y seguimos disponibles.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="sobre">
-  <div class="wrap sobre">
-    <div class="s-head reveal reveal-1" style="margin-bottom:0;">
-      <span>Sobre Axsoft</span>
-      <h2>Nacido en Catamarca, para negocios reales</h2>
-    </div>
-    <div class="reveal reveal-2">
-      <p>En <strong>Axsoft</strong> creemos que la tecnología es una herramienta fundamental para crecer, innovar y transformar la manera de trabajar.</p>
-      <p>Somos un emprendimiento tecnológico enfocado en crear soluciones digitales que respondan a las necesidades reales de emprendedores, comercios y empresas: sistemas, páginas web, catálogos digitales y herramientas personalizadas, combinando innovación, creatividad y tecnología para convertir ideas en soluciones concretas.</p>
-      <p>Nuestro propósito es acercar la tecnología a los negocios, simplificar procesos y ayudar a cada cliente a dar el siguiente paso hacia la transformación digital.</p>
-      <p class="claim">Axsoft. Transformamos ideas en soluciones digitales.</p>
-    </div>
-  </div>
-</section>
-
-<section id="proyecto">
-  <div class="wrap">
-    <div class="s-head reveal">
-      <span>Proyectos</span>
-      <h2>Lo que fuimos construyendo</h2>
-    </div>
-    <% if (!projects || projects.length === 0) { %>
-      <div class="proj-grid">
-        <div class="proj card3d" data-delay="80">
-          <div>
-            <div class="proj-tag">// axsoft-gestion</div>
-            <h3>Sistema de gestión para comercios</h3>
-            <p>Plataforma propia desplegada para distintos clientes: facturación electrónica, control de stock y ventas en un solo lugar.</p>
-            <ul class="proj-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Facturación electrónica integrada</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Control de stock e inventario</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Un sistema, distintos clientes</li>
-            </ul>
+      <div class="win" data-pos>
+        <div class="win-bar"><i></i><i></i><i></i><span data-pos-title>Punto de venta · Kiosco</span></div>
+        <div class="win-tabs" data-pos-tabs>
+          <span class="on">Vender</span><span>Stock</span><span>Clientes</span><span class="d">Remitos</span><span class="d">Pedidos</span><span class="d">Proveedores</span>
+        </div>
+        <div class="win-body">
+          <div class="pos-list" data-pos-list></div>
+          <div class="pos-ticket">
+            <p class="pt-h">Venta actual <span data-pos-list-name>Lista minorista</span></p>
+            <ul data-pos-ticket><li class="empty">Tocá un producto para sumarlo</li></ul>
+            <p class="pt-total">Total <b data-pos-total>$0</b></p>
+            <button type="button" class="pt-btn" data-pos-bill>Facturar</button>
+            <p class="pt-ok" data-pos-ok role="status"></p>
           </div>
-          <div class="proj-stat"><b>+1</b><span>sistema en producción, mismo código y base de datos separada por cliente</span></div>
         </div>
       </div>
-    <% } else { %>
-      <div class="proj-grid">
-        <% projects.forEach(function(p, i) { %>
-          <div class="proj card3d" data-delay="<%= (i % 4) * 110 %>">
-            <div>
-              <% if (p.image) { %><img class="proj-img" src="<%= p.image %>" alt="<%= p.title %>"><% } %>
-              <% if (p.tag) { %><div class="proj-tag">// <%= p.tag %></div><% } %>
-              <h3><%= p.title %></h3>
-              <% if (p.description) { %><p><%= p.description %></p><% } %>
-              <% if (p.tags) { %>
-                <ul class="proj-list">
-                  <% p.tags.split(',').map(function(t){ return t.trim(); }).filter(Boolean).forEach(function(t) { %>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> <%= t %></li>
-                  <% }); %>
-                </ul>
-              <% } %>
-            </div>
-            <% if (p.stat || p.stat_label) { %>
-              <div class="proj-stat"><b><%= p.stat || '✓' %></b><span><%= p.stat_label || '' %></span></div>
+    </div>
+
+    <%- include('partials/shots', { id: 'shots-gestion', titulo: 'Así se ve en un negocio real', nota: 'Ferretería ALI-JAV usa Axsoft Gestión. Los montos del tablero están difuminados para cuidar sus datos.', items: [{src:'/img/sistemas/gestion-venta.webp',alt:'Punto de venta de Axsoft Gestión con productos de ferretería, stock y listas minorista, mayorista y tarjeta',tab:'Punto de venta',w:1600,h:820},{src:'/img/sistemas/gestion-tablero.webp',alt:'Tablero de Axsoft Gestión con ventas del año, ventas por día y pulso del mes',tab:'Tablero',w:1600,h:818},{src:'/img/sistemas/gestion-ingreso.webp',alt:'Pantalla de ingreso de Axsoft Gestión con la foto y el logo del negocio',tab:'Ingreso con tu marca',w:1600,h:816}] }) %>
+    <ul class="feat-grid">
+      <li><b>Facturación electrónica ARCA</b>Facturas A, B y C con CAE, también de servicios.</li>
+      <li><b>Stock y vencimientos</b>Lotes, alertas y productos que no se venden hace 45 días.</li>
+      <li><b>Cuentas corrientes</b>Sabé quién te debe y cuánto, sin cuaderno.</li>
+      <li><b>Presupuestos y remitos</b>Los armás en segundos y los imprimís o mandás.</li>
+      <li><b>Vidriera online</b>Tu catálogo con carrito para que te pidan por WhatsApp.</li>
+      <li><b>Varias sucursales</b>Cada local con su caja y su stock.</li>
+      <li><b>Vendedores con PIN</b>Cada venta queda a nombre de quien atendió.</li>
+      <li><b>Copias automáticas</b>Tus datos guardados todos los días.</li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn-solid" href="<%= wa('Hola! Quiero ver una demo de Axsoft Gestión') %>" target="_blank" rel="noopener">Pedir una demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AXOF AGENCIAS ===================== -->
+<section id="agencias" class="sec sys" data-theme="agencias" aria-labelledby="agencias-t">
+  <div class="wrap">
+    <div class="sys-head">
+      <div class="sys-brand"><span class="mark mark-agencias" aria-hidden="true"></span><span>Axof Agencias</span></div>
+      <h2 id="agencias-t" class="sys-title">Tu agencia ordenada adentro y vendiendo afuera.</h2>
+      <p class="lead">El sistema interno y el catálogo público que ve tu comprador salen de los mismos datos. Cargás un auto una vez y aparece en los dos.</p>
+    </div>
+
+    <div class="split" data-split style="--x:50%">
+      <div class="split-pane split-in" aria-label="Sistema interno">
+        <p class="split-tag">Sistema interno</p>
+        <table class="stock">
+          <thead><tr><th>Auto</th><th>Año</th><th>Precio</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>Toyota Hilux SRV</td><td>2021</td><td>$38.900.000</td><td><span class="st st-ok">Disponible</span></td></tr>
+            <tr><td>Volkswagen Amarok</td><td>2019</td><td>$29.500.000</td><td><span class="st st-res">Reservado</span></td></tr>
+            <tr><td>Fiat Cronos Drive</td><td>2022</td><td>$17.800.000</td><td><span class="st st-ok">Disponible</span></td></tr>
+            <tr><td>Peugeot 208 Feline</td><td>2020</td><td>$16.200.000</td><td><span class="st st-sold">Vendido</span></td></tr>
+            <tr><td>Chevrolet Onix LT</td><td>2021</td><td>$15.400.000</td><td><span class="st st-ok">Disponible</span></td></tr>
+          </tbody>
+        </table>
+        <div class="mini-row"><span>Reservas que vencen esta semana <b>2</b></span><span>Clientes buscando auto <b>7</b></span></div>
+      </div>
+      <div class="split-pane split-out" aria-label="Catálogo público">
+        <p class="split-tag">Lo que ve tu cliente</p>
+        <div class="cars">
+          <div class="car"><div class="car-img"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M8 36h104v-8l-14-4-12-12H40L26 24 12 26z"/><circle cx="32" cy="38" r="8"/><circle cx="90" cy="38" r="8"/></svg></div><b>Toyota Hilux SRV</b><small>2021 · 45.000 km</small><p>$38.900.000</p><span class="car-wa">Consultar</span></div>
+          <div class="car"><div class="car-img"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M8 36h104v-6l-18-6-14-12H46L30 24 12 28z"/><circle cx="32" cy="38" r="8"/><circle cx="90" cy="38" r="8"/></svg></div><b>Fiat Cronos Drive</b><small>2022 · 18.000 km</small><p>$17.800.000</p><span class="car-wa">Consultar</span></div>
+          <div class="car"><div class="car-img"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M10 36h100v-7l-16-5-14-12H44L30 24 14 27z"/><circle cx="32" cy="38" r="8"/><circle cx="90" cy="38" r="8"/></svg></div><b>Chevrolet Onix LT</b><small>2021 · 32.000 km</small><p>$15.400.000</p><span class="car-wa">Consultar</span></div>
+        </div>
+      </div>
+      <div class="split-handle" role="slider" tabindex="0" aria-label="Comparar sistema interno y catálogo público" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-split-handle><span>‹ ›</span></div>
+    </div>
+
+    <%- include('partials/shots', { id: 'shots-agencias', titulo: 'Así se ve en una agencia real', nota: 'Yadon Automotores, de San Fernando del Valle de Catamarca, usa Axof Agencias.', items: [{src:'/img/sistemas/agencias-inicio.webp',alt:'Inicio de Axof Agencias con el resumen del día y accesos a clientes, ventas, autos y reservas',tab:'Inicio',w:1600,h:828},{src:'/img/sistemas/agencias-publicacion.webp',alt:'Creador de publicaciones de Axof Agencias armando una historia de Instagram de una Volkswagen Amarok',tab:'Publicaciones',w:1600,h:836},{src:'/img/sistemas/agencias-preforma.webp',alt:'Preforma de Axof Agencias con forma de pago y opciones de financiación en cuotas',tab:'Preforma',w:1600,h:825},{src:'/img/sistemas/agencias-ingreso.webp',alt:'Pantalla de ingreso de Axof Agencias con el logo de la agencia',tab:'Ingreso',w:1600,h:816}] }) %>
+    <ul class="feat-grid">
+      <li><b>Stock y precios</b>Cada auto con fotos, precio de lista y estado.</li>
+      <li><b>Clientes y seguimiento</b>Consultas, interesados y a quién llamar hoy.</li>
+      <li><b>Reservas y señas</b>Con vencimiento para que no se te pase ninguna.</li>
+      <li><b>Calculadora de financiación</b>Cuotas al instante para mostrarle al cliente.</li>
+      <li><b>Proformas y recibos</b>Con tu logo, listos para imprimir o mandar.</li>
+      <li><b>Publicaciones para Instagram</b>Imágenes armadas con los datos del auto.</li>
+      <li><b>Buscados</b>Los autos que te piden, para avisar cuando entran.</li>
+      <li><b>Catálogo público</b>Tu web de autos, actualizada sola.</li>
+    </ul>
+
+    <div id="cuentas" class="cuentas" aria-labelledby="cuentas-t">
+      <div class="cuentas-copy">
+        <p class="plus">Se suma a Agencias</p>
+        <h3 id="cuentas-t">Axof Cuentas</h3>
+        <p>Las cuentas corrientes de cada cliente de tu agencia en un solo lugar. Es un sistema aparte, con su propia base de datos: lo sumás cuando lo necesitás y trabaja junto con Agencias.</p>
+        <ul class="feats">
+          <li>Cuenta corriente por cliente</li>
+          <li>Órdenes de pago</li>
+          <li>Recibos al instante</li>
+          <li>Historial de facturación</li>
+          <li>Saldos y cuotas al día</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-solid" href="<%= wa('Hola! Quiero saber más de Axof Agencias y Axof Cuentas') %>" target="_blank" rel="noopener">Pedir una demo</a>
+        </div>
+      </div>
+      <div class="ledger" data-ledger>
+        <div class="ledger-h">
+          <div><b>Martín Gómez</b><small>Toyota Hilux SRV 2021</small></div>
+          <div class="ledger-bal"><small>Saldo</small><b data-ledger-bal>$12.400.000</b></div>
+        </div>
+        <ul data-ledger-rows>
+          <li data-amt="0"><span>Venta registrada</span><em>Factura 0003-00000187</em><b>$12.400.000</b></li>
+          <li data-amt="-4000000"><span>Recibo 0012</span><em>Entrega en efectivo</em><b>-$4.000.000</b></li>
+          <li data-amt="-2500000"><span>Orden de pago 0045</span><em>Transferencia</em><b>-$2.500.000</b></li>
+          <li data-amt="-650000"><span>Recibo 0013</span><em>Cuota 1 de 12</em><b>-$650.000</b></li>
+          <li data-amt="-650000"><span>Recibo 0014</span><em>Cuota 2 de 12</em><b>-$650.000</b></li>
+        </ul>
+        <p class="ledger-f">Recibo 0014 emitido y enviado por WhatsApp</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AXOFOOD ===================== -->
+<section id="axofood" class="sec sys" data-theme="food" aria-labelledby="food-t">
+  <div class="wrap">
+    <div class="sys-head">
+      <div class="sys-brand"><span class="mark mark-food" aria-hidden="true"></span><span>AxoFood</span></div>
+      <h2 id="food-t" class="sys-title">De la mesa a la cocina sin papelitos.</h2>
+      <p class="lead">Para restaurantes con mozos o para hamburgueserías y rotiserías que trabajan en mostrador. El pedido llega a la cocina, se ve cuánto lleva esperando y el cliente retira con su número.</p>
+    </div>
+
+    <div class="kds-ctl">
+      <div class="seg" role="radiogroup" aria-label="Modo de trabajo" data-food-mode>
+        <button type="button" role="radio" aria-checked="true" data-m="salon">Salón con mesas</button>
+        <button type="button" role="radio" aria-checked="false" data-m="mostrador">Mostrador con turnos</button>
+      </div>
+    </div>
+    <div class="kds" data-kds>
+      <div class="kds-col"><p>Nuevos</p><div data-col="0"></div></div>
+      <div class="kds-col"><p>Preparando</p><div data-col="1"></div></div>
+      <div class="kds-col"><p>Listos</p><div data-col="2"></div></div>
+    </div>
+    <p class="kds-legend"><span class="lg g"></span>a tiempo <span class="lg a"></span>más de 5 min <span class="lg r"></span>más de 10 min</p>
+
+    <%- include('partials/shots', { id: 'shots-food', titulo: 'Pantallas reales de AxoFood', nota: '', items: [{src:'/img/sistemas/axofood-caja.webp',alt:'Caja de AxoFood con productos, pedido actual, para llevar o en el local y forma de pago',tab:'Caja',w:1600,h:759},{src:'/img/sistemas/axofood-carta.webp',alt:'Editor de la carta digital de AxoFood con vista previa en el celular',tab:'Carta digital',w:1600,h:757}] }) %>
+    <ul class="feat-grid">
+      <li><b>Mesas y mozos</b>Abrís la mesa, cargás el pedido y va directo a cocina.</li>
+      <li><b>Mostrador con número</b>Turnos #001, #002… y pantalla de avisos para la tele.</li>
+      <li><b>Pantalla de cocina</b>Semáforo por minutos y pedidos que se arrastran.</li>
+      <li><b>Carta digital con QR</b>Se arma sola desde tus productos.</li>
+      <li><b>Dos tickets</b>Uno para el cliente y otro para la cocina, sin precios.</li>
+      <li><b>Ventas y horas pico</b>Qué se vende, cuándo y quién atendió.</li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn-solid" href="<%= wa('Hola! Quiero ver una demo de AxoFood') %>" target="_blank" rel="noopener">Pedir una demo</a>
+    </div>
+  </div>
+</section>
+
+<% if (!destacado) { %><%- include('partials/anota', { settings: settings, wa: wa, destacado: destacado }) %><% } %>
+
+<!-- ===================== A MEDIDA ===================== -->
+<section id="medida" class="sec" data-theme="light" aria-labelledby="medida-t">
+  <div class="wrap">
+    <h2 id="medida-t" class="big">¿Lo tuyo no es ninguno de estos? Lo hacemos a medida.</h2>
+    <div class="acc" data-acc>
+      <details>
+        <summary><span class="acc-ic" style="--c:#1B4FD8"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span>Páginas web y tiendas online</summary>
+        <div class="acc-body"><p>Tu negocio en internet, pensado para el celular, rápido y fácil de encontrar. Con carrito y pedidos por WhatsApp o pago con Mercado Pago.</p><p class="tags"><span>Web institucional</span><span>Tienda online</span><span>Landing de campaña</span></p></div>
+      </details>
+      <details>
+        <summary><span class="acc-ic" style="--c:#5B4BFF"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Perfil profesional</summary>
+        <div class="acc-body"><p>Para médicos, abogados, contadores, estudios y profesionales que quieren mostrarse bien y que los contacten.</p><p class="tags"><span>Web personal</span><span>Turnos online</span><span>Portfolio</span></p></div>
+      </details>
+      <details>
+        <summary><span class="acc-ic" style="--c:#0E9F8E"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span>Automatizaciones</summary>
+        <div class="acc-body"><p>Lo que hoy hacés a mano todos los días, que se haga solo: mensajes, avisos, reportes, cobros y planillas.</p><p class="tags"><span>Mensajes de WhatsApp</span><span>Emails automáticos</span><span>Reportes diarios</span><span>Cobros con Mercado Pago</span></p></div>
+      </details>
+      <details>
+        <summary><span class="acc-ic" style="--c:#C1121F"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>Apps para el celular</summary>
+        <div class="acc-body"><p>Apps que se instalan desde el navegador en Android y iPhone, con notificaciones y funcionando aunque se corte internet.</p><p class="tags"><span>Para tus clientes</span><span>Para tu equipo</span><span>Con avisos</span></p></div>
+      </details>
+      <details>
+        <summary><span class="acc-ic" style="--c:#FF8A1F"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></span>Catálogos digitales y carta QR</summary>
+        <div class="acc-body"><p>Mostrá tus productos o tu menú con fotos y precios, y actualizalos cuando quieras sin reimprimir nada.</p><p class="tags"><span>Catálogo con precios</span><span>Carta QR</span><span>Listas para revendedores</span></p></div>
+      </details>
+      <details>
+        <summary><span class="acc-ic" style="--c:#12141A"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></span>Lo que se te ocurra</summary>
+        <div class="acc-body"><p>Si tiene que ver con tecnología, contanos. Lo charlamos, te decimos cómo lo resolveríamos y cuánto cuesta por mes.</p><p class="tags"><span>Integraciones</span><span>Sistemas internos</span><span>Paneles de control</span></p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ARMÁ TU ABONO ===================== -->
+<section id="abono" class="sec" data-theme="light" aria-labelledby="abono-t">
+  <div class="wrap abono">
+    <div class="abono-copy">
+      <h2 id="abono-t" class="big">Armá tu abono.</h2>
+      <p class="lead">Contanos qué tenés y qué necesitás. Te armamos el mensaje y lo mandás por WhatsApp.</p>
+
+      <p class="ctl-label" id="tengo-l">Tengo</p>
+      <div class="chips" role="radiogroup" aria-labelledby="tengo-l" data-tengo>
+        <button type="button" role="radio" aria-checked="false" data-v="un comercio">Un comercio</button>
+        <button type="button" role="radio" aria-checked="false" data-v="una distribuidora">Una distribuidora</button>
+        <button type="button" role="radio" aria-checked="false" data-v="una agencia de autos">Una agencia de autos</button>
+        <button type="button" role="radio" aria-checked="false" data-v="un restaurante o bar">Un restaurante o bar</button>
+        <button type="button" role="radio" aria-checked="false" data-v="un perfil profesional">Soy profesional</button>
+        <button type="button" role="radio" aria-checked="false" data-v="un emprendimiento">Un emprendimiento</button>
+        <button type="button" role="radio" aria-checked="false" data-v="mis finanzas personales">Mis gastos personales</button>
+      </div>
+
+      <p class="ctl-label" id="necesito-l">Necesito</p>
+      <div class="chips" aria-labelledby="necesito-l" data-necesito>
+        <button type="button" aria-pressed="false" data-v="Sistema de gestión" data-s="Gestión" data-c="#1B4FD8">Sistema de gestión</button>
+        <button type="button" aria-pressed="false" data-v="Facturación electrónica" data-s="ARCA" data-c="#22D3EE">Facturación electrónica</button>
+        <button type="button" aria-pressed="false" data-v="Página web" data-s="Web" data-c="#12141A">Página web</button>
+        <button type="button" aria-pressed="false" data-v="Tienda online" data-s="Tienda" data-c="#FF8A1F">Tienda online</button>
+        <button type="button" aria-pressed="false" data-v="Catálogo digital" data-s="Catálogo" data-c="#C1121F">Catálogo digital</button>
+        <button type="button" aria-pressed="false" data-v="Turnos online" data-s="Turnos" data-c="#B04DFF">Turnos online</button>
+        <button type="button" aria-pressed="false" data-v="Automatizar WhatsApp" data-s="WhatsApp" data-c="#25D366">Automatizar WhatsApp</button>
+        <button type="button" aria-pressed="false" data-v="App para el celular" data-s="App" data-c="#5B4BFF">App para el celular</button>
+        <button type="button" aria-pressed="false" data-v="Cuentas corrientes" data-s="Cuentas" data-c="#F4F6FA">Cuentas corrientes</button>
+        <button type="button" aria-pressed="false" data-v="Control de gastos" data-s="Gastos" data-c="#0E9F8E">Control de gastos</button>
+      </div>
+
+      <div class="reco" aria-live="polite">
+        <p class="reco-t">Te recomendamos</p>
+        <p class="reco-v" data-reco>Elegí qué tenés para ver qué sistema te conviene.</p>
+      </div>
+      <a class="btn btn-solid btn-wide" href="<%= wa('Hola Axsoft! Quiero armar mi abono') %>" target="_blank" rel="noopener" data-abono-send data-wa="<%= WA_NUM %>">Mandar por WhatsApp</a>
+    </div>
+
+    <div class="box-col">
+      <div class="box" data-box aria-hidden="true"><p class="box-empty" data-box-empty>Lo que elijas cae acá</p></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUÉ INCLUYE + PROCESO ===================== -->
+<section id="incluye" class="sec" data-theme="light" aria-labelledby="incluye-t">
+  <div class="wrap">
+    <div class="incl">
+      <h2 id="incluye-t" class="big">Pagás por mes. Nosotros nos ocupamos del resto.</h2>
+      <ul class="incl-list">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><b>Servidor y mantenimiento</b>Tu sistema siempre en línea, sin que tengas que tocar nada.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5M18 3v4h-4"/><path d="M20 12a8 8 0 0 1-14 5M6 21v-4h4"/></svg><b>Actualizaciones y mejoras</b>Lo que sumamos al sistema te llega sin costo extra.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg><b>Copias de seguridad</b>Tus datos guardados todos los días.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.2 18.6z"/></svg><b>Soporte por WhatsApp</b>Nos escribís y te respondemos nosotros, no un robot.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v5c2.5 2 7.5 2 10 0v-5"/></svg><b>Capacitación</b>Te enseñamos a vos y a tu equipo a usarlo.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg><b>Crece con vos</b>Empezás con lo que necesitás hoy y sumás después.</li>
+      </ul>
+    </div>
+
+    <div class="steps-wrap" id="proceso">
+      <h2 class="big">Así trabajamos.</h2>
+      <ol class="steps" data-steps>
+        <li><span class="step-n">1</span><b>Charlamos</b>Nos contás cómo trabajás hoy y qué querés mejorar. Sin tecnicismos.</li>
+        <li><span class="step-n">2</span><b>Diseñamos</b>Armamos la propuesta a medida de tu negocio y la validamos con vos.</li>
+        <li><span class="step-n">3</span><b>Desarrollamos</b>Construimos el sistema o la web y te vamos mostrando los avances.</li>
+        <li><span class="step-n">4</span><b>Acompañamos</b>Lo ponemos en marcha, te capacitamos y seguimos disponibles.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROYECTOS Y CLIENTES (desde el panel) ===================== -->
+<% if (projects.length) { %>
+<section id="proyectos" class="sec" data-theme="light" aria-labelledby="proy-t">
+  <div class="wrap">
+    <h2 id="proy-t" class="big">Lo que venimos construyendo.</h2>
+    <div class="proj-grid">
+      <% projects.forEach(function (p) { %>
+        <article class="proj">
+          <% if (p.image) { %><img class="proj-img" src="<%= p.image %>" alt="<%= p.title %>" loading="lazy"><% } %>
+          <div class="proj-body">
+            <% if (p.tag) { %><p class="proj-tag"><%= p.tag %></p><% } %>
+            <h3><%= p.title %></h3>
+            <% if (p.description) { %><p><%= p.description %></p><% } %>
+            <% if (p.tags) { %>
+              <p class="tags"><% p.tags.split(',').map(function (t) { return t.trim(); }).filter(Boolean).forEach(function (t) { %><span><%= t %></span><% }); %></p>
             <% } %>
+            <% if (p.stat || p.stat_label) { %><p class="proj-stat"><b><%= p.stat || '✓' %></b><%= p.stat_label || '' %></p><% } %>
           </div>
-        <% }); %>
-      </div>
-    <% } %>
+        </article>
+      <% }); %>
+    </div>
   </div>
 </section>
+<% } %>
 
-<% if (clients && clients.length) {
+<% if (clients.length) {
      var reps = Math.max(1, Math.ceil(8 / clients.length));
      var dur = Math.max(20, clients.length * reps * 3.2);
 %>
-<section id="clientes" class="clients-sec">
-  <div class="wrap">
-    <div class="s-head reveal" style="margin-bottom:30px;">
-      <span>Clientes</span>
-      <h2>Confían en nuestro trabajo</h2>
-    </div>
-  </div>
-  <div class="logos reveal reveal-1">
+<section id="clientes" class="sec sec-tight" data-theme="light" aria-labelledby="cli-t">
+  <div class="wrap"><h2 id="cli-t" class="mid">Confían en nosotros</h2></div>
+  <div class="logos">
     <div class="logos-track" style="--dur:<%= dur %>s">
       <% for (var half = 0; half < 2; half++) { %>
         <div class="logos-half" <% if (half === 1) { %>aria-hidden="true"<% } %>>
-          <% for (var r = 0; r < reps; r++) { clients.forEach(function(c) { %>
+          <% for (var r2 = 0; r2 < reps; r2++) { clients.forEach(function (c) { %>
             <% if (c.url) { %><a class="logo-card" href="<%= c.url %>" target="_blank" rel="noopener noreferrer" title="<%= c.name %>"><% } else { %><div class="logo-card" title="<%= c.name %>"><% } %>
               <% if (c.logo) { %><img src="<%= c.logo %>" alt="<%= c.name %>" loading="lazy"><% } else { %><span><%= c.name %></span><% } %>
             <% if (c.url) { %></a><% } else { %></div><% } %>
@@ -216,27 +421,41 @@
 </section>
 <% } %>
 
-<section id="contacto">
+<!-- ===================== CONTACTO ===================== -->
+<section id="contacto" class="sec contact" data-theme="ink" aria-labelledby="contacto-t">
   <div class="wrap">
-    <div class="contact card3d">
-      <h2>¿Listo para digitalizar tu negocio?</h2>
-      <p>Contanos tu idea y te asesoramos sin compromiso.</p>
-      <a href="https://wa.me/5493834755724" target="_blank" class="wa-btn">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33C8.51 21.53 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.15c-.22.62-1.29 1.19-1.78 1.23-.46.04-.9.2-3.04-.63-2.58-1-4.2-3.63-4.33-3.8-.13-.17-1.03-1.37-1.03-2.62 0-1.24.65-1.85.88-2.1.22-.25.5-.3.66-.3l.48.01c.15.01.36-.06.56.43.22.54.75 1.86.82 2 .07.13.11.29.02.46-.09.17-.13.28-.26.43-.13.15-.28.34-.4.46-.13.13-.27.27-.12.53.15.26.68 1.12 1.46 1.82 1 .89 1.85 1.17 2.11 1.3.26.13.41.11.56-.07.15-.18.65-.76.82-1.02.17-.26.34-.21.56-.13.22.09 1.42.67 1.67.79.24.13.4.19.46.3.06.11.06.62-.16 1.24z"/></svg>
-        Escribir por WhatsApp
-      </a>
-      <div class="contact-meta">
-        <a href="mailto:axsoft.solutions@gmail.com">axsoft.solutions@gmail.com</a>
-        <a href="https://instagram.com/axsoft.solutions" target="_blank">@axsoft.solutions</a>
-        <span>Catamarca, Argentina</span>
-      </div>
+    <h2 id="contacto-t" class="contact-t">Contanos qué querés resolver.</h2>
+    <p class="lead">Te respondemos personalmente y te asesoramos sin compromiso. Somos de Catamarca y trabajamos con negocios de todo el país.</p>
+    <a class="wa-big" href="<%= wa('Hola Axsoft! Quiero hacer una consulta') %>" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33C8.51 21.53 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+      Escribinos por WhatsApp
+    </a>
+    <div class="contact-meta">
+      <a href="mailto:axsoft.solutions@gmail.com">axsoft.solutions@gmail.com</a>
+      <a href="https://instagram.com/axsoft.solutions" target="_blank" rel="noopener">Instagram @axsoft.solutions</a>
+      <span>Catamarca, Argentina</span>
     </div>
   </div>
 </section>
 
-<footer>© 2026 Axsoft — Soluciones Digitales</footer>
+</main>
 
-<script src="/js/main.js"></script>
+<dialog class="lightbox" data-lightbox aria-label="Captura en grande">
+  <button type="button" class="lightbox-x" data-lightbox-close aria-label="Cerrar">×</button>
+  <img alt="" data-lightbox-img>
+</dialog>
 
+<footer class="foot" data-theme="ink">
+  <div class="wrap foot-in">
+    <span class="logo"><img class="logo-mark" src="/img/axsoft-icon-64.png" alt="" width="32" height="32">axsoft</span>
+    <span>Transformamos ideas en soluciones digitales. © <%= new Date().getFullYear() %></span>
+  </div>
+</footer>
+
+<a class="wa-float" href="<%= wa('Hola Axsoft!') %>" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33C8.51 21.53 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.15c-.22.62-1.29 1.19-1.78 1.23-.46.04-.9.2-3.04-.63-2.58-1-4.2-3.63-4.33-3.8-.13-.17-1.03-1.37-1.03-2.62 0-1.24.65-1.85.88-2.1.22-.25.5-.3.66-.3l.48.01c.15.01.36-.06.56.43.22.54.75 1.86.82 2 .07.13.11.29.02.46-.09.17-.13.28-.26.43-.13.15-.28.34-.4.46-.13.13-.27.27-.12.53.15.26.68 1.12 1.46 1.82 1 .89 1.85 1.17 2.11 1.3.26.13.41.11.56-.07.15-.18.65-.76.82-1.02.17-.26.34-.21.56-.13.22.09 1.42.67 1.67.79.24.13.4.19.46.3.06.11.06.62-.16 1.24z"/></svg>
+</a>
+
+<script src="/js/main.js" defer></script>
 </body>
 </html>

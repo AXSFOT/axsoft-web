@@ -65,7 +65,23 @@ form.inline{display:inline;}
       </div>
     </div>
 
-    <div class="tabs"><a href="#proyectos">Proyectos</a><a href="#clientes">Clientes (carrusel de logos)</a></div>
+    <div class="tabs"><a href="#inicio">Página de inicio</a><a href="#proyectos">Proyectos</a><a href="#clientes">Clientes (carrusel de logos)</a></div>
+
+    <div class="panel" id="inicio">
+      <h3>Página de inicio</h3>
+      <form method="POST" action="/admin/settings">
+        <label style="display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:16px;cursor:pointer;">
+          <input type="checkbox" name="anota_destacado" value="1" <%= settings.anota_destacado === '1' ? 'checked' : '' %> style="width:18px;height:18px;">
+          Destacar Anotá: cartel «Nuevo» arriba y su sección primero
+        </label>
+        <div class="row2">
+          <div class="field"><label>Dirección de Anotá (para el botón «Probar gratis»)</label><input type="text" name="anota_url" value="<%= settings.anota_url %>" placeholder="https://anota.com.ar"></div>
+          <div class="field"><label>Precio mensual de Anotá</label><input type="text" name="anota_precio" value="<%= settings.anota_precio %>" placeholder="5.999"></div>
+        </div>
+        <p style="color:var(--mute);font-size:12.5px;">Si dejás la dirección vacía, el botón abre WhatsApp. Si apagás «Destacar», Anotá pasa al final de los sistemas.</p>
+        <button class="save-btn" type="submit">Guardar</button>
+      </form>
+    </div>
 
     <div class="panel" id="proyectos">
       <h3>Nuevo proyecto</h3>

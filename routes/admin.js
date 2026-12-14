@@ -67,7 +67,7 @@ module.exports = function (db) {
   router.get('/', requireAdmin, (req, res) => {
     const projects = db.prepare('SELECT * FROM projects ORDER BY position ASC, created_at DESC').all();
     const clients = db.prepare('SELECT * FROM clients ORDER BY position ASC, created_at ASC').all();
-    res.render('admin/dashboard', { projects, clients, username: req.session.username });
+    res.render('admin/dashboard', { projects, clients, settings: db.getSettings(), username: req.session.username });
   });
 
   // ---- crear ----
@@ -156,6 +156,19 @@ module.exports = function (db) {
     const upd = db.prepare('UPDATE clients SET position=? WHERE id=?');
     db.transaction(() => all.forEach((c, i) => upd.run(i + 1, c.id)))();
     res.redirect('/admin#clientes');
+  });
+
+  // ================= PÁGINA DE INICIO (Anotá destacado) =================
+  router.post('/settings', requireAdmin, (req, res) => {
+    const precio = String(req.body.anota_precio || '').replace(/[^0-9.,]/g, '').slice(0, 12);
+    const vals = {
+      anota_destacado: req.body.anota_destacado ? '1' : '0',
+      anota_url: cleanUrl(req.body.anota_url),
+      anota_precio: precio || '5.999'
+    };
+    const up = db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value');
+    db.transaction(() => Object.entries(vals).forEach(([k, v]) => up.run(k, v)))();
+    res.redirect('/admin#inicio');
   });
 
   return router;

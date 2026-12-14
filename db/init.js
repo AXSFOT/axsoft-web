@@ -35,7 +35,27 @@ db.exec(`
     position INTEGER DEFAULT 0,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );
+
+  CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,
+    value TEXT
+  );
 `);
+
+// Valores por defecto de la página de inicio (solo se cargan si no existen)
+const defaults = {
+  anota_destacado: '1',   // 1 = Anotá aparece primero y con el cartel "Nuevo"
+  anota_url: '',          // dirección pública de Anotá (si está vacía, el botón abre WhatsApp)
+  anota_precio: '5.999'   // precio mensual que se muestra
+};
+const insSetting = db.prepare('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)');
+Object.entries(defaults).forEach(([k, v]) => insSetting.run(k, v));
+
+db.getSettings = () => {
+  const out = { ...defaults };
+  db.prepare('SELECT key, value FROM settings').all().forEach(r => { out[r.key] = r.value; });
+  return out;
+};
 
 const user = process.env.ADMIN_USER || 'admin';
 const pass = process.env.ADMIN_PASSWORD || 'axsoft';

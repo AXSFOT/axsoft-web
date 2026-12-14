@@ -1,0 +1,23 @@
+<%# Visor de capturas reales. Recibe: id, titulo, nota, items [{src, alt, tab, w, h}] %>
+<div class="shots" data-shots>
+  <div class="shots-head">
+    <h3 class="shots-t"><%= titulo %></h3>
+    <div class="shots-tabs" role="tablist" aria-label="<%= titulo %>">
+      <% items.forEach(function (it, i) { %>
+        <button type="button" role="tab" id="<%= id %>-tab-<%= i %>" aria-controls="<%= id %>-img-<%= i %>" aria-selected="<%= i === 0 ? 'true' : 'false' %>" tabindex="<%= i === 0 ? '0' : '-1' %>"><%= it.tab %></button>
+      <% }); %>
+    </div>
+  </div>
+  <div class="shots-frame">
+    <div class="shots-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="shots-stage">
+      <% items.forEach(function (it, i) { %>
+        <button type="button" class="shots-img<%= i === 0 ? ' on' : '' %>" id="<%= id %>-img-<%= i %>" role="tabpanel" aria-labelledby="<%= id %>-tab-<%= i %>" aria-label="Ver en grande: <%= it.alt %>" <% if (i !== 0) { %>hidden<% } %>>
+          <img src="<%= it.src %>" alt="<%= it.alt %>" width="<%= it.w %>" height="<%= it.h %>" loading="lazy" decoding="async">
+        </button>
+      <% }); %>
+      <span class="shots-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>Tocá para ver en grande</span>
+    </div>
+  </div>
+  <% if (nota) { %><p class="shots-note"><%= nota %></p><% } %>
+</div>

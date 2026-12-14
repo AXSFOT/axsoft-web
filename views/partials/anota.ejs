@@ -1,0 +1,60 @@
+<section id="anota" class="sec sys" data-theme="anota" aria-labelledby="anota-t">
+  <div class="wrap sys-grid">
+    <div class="sys-copy">
+      <div class="sys-brand"><img src="/img/anota/icon.svg" alt="" width="44" height="44"><span>Anotá</span><% if (destacado) { %><em class="badge">Nuevo</em><% } %></div>
+      <h2 id="anota-t" class="sys-title">Tus gastos y tu agenda, con solo hablar.</h2>
+      <p class="lead">Decí lo que gastaste o lo que tenés que hacer. Anotá lo entiende, te muestra lo que guardó y te avisa antes de cada compromiso.</p>
+
+      <div class="voice" data-voice>
+        <button class="voice-mic" type="button" aria-label="Escuchar otro ejemplo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <p class="voice-said" aria-live="polite"><span data-voice-text></span><i class="caret"></i></p>
+        <div class="voice-card" data-voice-card>
+          <p class="voice-q">¿Está correcto?</p>
+          <dl data-voice-fields></dl>
+          <div class="voice-actions"><span>Corregir</span><b>Guardar</b></div>
+        </div>
+      </div>
+
+      <ul class="feats">
+        <li>Carga por voz de gastos, ingresos y ahorros</li>
+        <li>Recordatorios con aviso en el celular</li>
+        <li>Presupuestos que te avisan al 80% y al 100%</li>
+        <li>Préstamos, cuotas y gastos fijos</li>
+        <li>Metas de ahorro</li>
+        <li>Se instala como app en Android y iPhone</li>
+      </ul>
+
+      <div class="price-row">
+        <p class="price"><b>$<%= settings.anota_precio %></b> por mes</p>
+        <p class="price-note">Probalo 7 días gratis, sin tarjeta. Cancelás cuando quieras.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-solid" href="<%= settings.anota_url || wa('Hola! Quiero probar Anotá') %>" target="_blank" rel="noopener">Probar Anotá gratis</a>
+        <a class="btn btn-line" href="<%= wa('Hola! Tengo una consulta sobre Anotá') %>" target="_blank" rel="noopener">Hacer una consulta</a>
+      </div>
+    </div>
+
+    <div class="phone-stage" data-phone>
+      <img class="push" src="/img/sistemas/anota-aviso.webp" alt="Notificación de Anotá: ¿Gastaste algo hoy? Tocá y contalo en 5 segundos" width="662" height="146" loading="lazy">
+      <div class="phone">
+        <div class="phone-screen">
+          <img src="/img/sistemas/anota-inicio-oscuro.webp" alt="Pantalla de inicio de Anotá en modo oscuro, con el disponible del mes y el botón para hablar" class="on" loading="lazy">
+          <img src="/img/anota/app-inicio.webp" alt="Pantalla de inicio de Anotá en modo claro" loading="lazy">
+          <img src="/img/anota/app-voz.webp" alt="Carga por voz en Anotá" loading="lazy">
+          <img src="/img/anota/app-agenda.webp" alt="Agenda de recordatorios de Anotá" loading="lazy">
+          <img src="/img/anota/demo-presupuestos.webp" alt="Presupuestos por categoría en Anotá" loading="lazy">
+        </div>
+        <i class="phone-side"></i>
+      </div>
+      <div class="phone-tabs" role="tablist" aria-label="Pantallas de Anotá">
+        <button type="button" role="tab" aria-selected="true">Inicio</button>
+        <button type="button" role="tab" aria-selected="false">Modo claro</button>
+        <button type="button" role="tab" aria-selected="false">Voz</button>
+        <button type="button" role="tab" aria-selected="false">Agenda</button>
+        <button type="button" role="tab" aria-selected="false">Presupuestos</button>
+      </div>
+    </div>
+  </div>
+</section>

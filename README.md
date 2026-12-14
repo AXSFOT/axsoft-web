@@ -1,5 +1,18 @@
 # axsoft-web
 
+## Diseño nuevo (2027)
+
+- Portada con piezas 3D que caen, se apilan y se arrastran (motor de física propio, sin librerías).
+- Cada sistema con su color: Anotá violeta, Axsoft Gestión azul y turquesa, Axof Agencias y Axof Cuentas rojo/negro/blanco, AxoFood turquesa. El fondo cambia de color al bajar.
+- Demos que se tocan: voz de Anotá, punto de venta con modo distribuidora, comparador sistema interno / catálogo de Agencias, cuenta corriente de Axof Cuentas, pantalla de cocina de AxoFood y «Armá tu abono» que arma el mensaje de WhatsApp.
+- **Panel → Página de inicio**: prendés o apagás «Destacar Anotá» (cartel «Nuevo» y su sección primero), cargás la dirección de Anotá y su precio.
+
+### Cómo actualizar desde la versión anterior
+
+Reemplazá `views/`, `public/css/`, `public/js/`, `routes/`, `db/init.js` y agregá `public/img/anota/`. No toques `db/database.sqlite` ni `public/uploads/`. La tabla nueva `settings` se crea sola al arrancar. Después: `pm2 restart axsoft-web`.
+
+El número de WhatsApp está al principio de `views/index.ejs` (`WA_NUM`).
+
 Web institucional de Axsoft + mini panel para cargar proyectos con foto.
 Mismo stack que el resto de tus sistemas: Node 20, Express 4, SQLite (better-sqlite3), EJS, PM2, Nginx.
 
