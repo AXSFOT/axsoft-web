@@ -7,6 +7,15 @@
 - Demos que se tocan: voz de Anotá, punto de venta con modo distribuidora, comparador sistema interno / catálogo de Agencias, cuenta corriente de Axof Cuentas, pantalla de cocina de AxoFood y «Armá tu abono» que arma el mensaje de WhatsApp.
 - **Panel → Página de inicio**: prendés o apagás «Destacar Anotá» (cartel «Nuevo» y su sección primero), cargás la dirección de Anotá y su precio.
 
+### Para que te encuentren en Google (diciembre 2026)
+
+- Una página por sistema, con su título, descripción, preguntas frecuentes e imagen para compartir:
+  `/anota`, `/gestion`, `/agencias`, `/cuentas` y `/axofood`. Los textos están en `lib/sitio.js`.
+- `/robots.txt` y `/sitemap.xml` se generan solos. El panel `/admin` queda fuera de Google.
+- Datos para Google (schema.org): negocio en Catamarca, cada sistema como aplicación y sus preguntas frecuentes.
+- Imágenes para compartir en `public/img/og/` (1200×630).
+- El dominio se toma de `SITE_URL` en el `.env`. Si no está, usa `https://www.axsfot.com.ar`.
+
 ### Cómo actualizar desde la versión anterior
 
 Reemplazá `views/`, `public/css/`, `public/js/`, `routes/`, `db/init.js` y agregá `public/img/anota/`. No toques `db/database.sqlite` ni `public/uploads/`. La tabla nueva `settings` se crea sola al arrancar. Después: `pm2 restart axsoft-web`.

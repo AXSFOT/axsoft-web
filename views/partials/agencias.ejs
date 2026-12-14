@@ -1,0 +1,52 @@
+<!-- ===================== AXOF AGENCIAS ===================== -->
+<section id="agencias" class="sec sys" data-theme="agencias" aria-labelledby="agencias-t">
+  <div class="wrap">
+    <div class="sys-head">
+      <div class="sys-brand"><span class="mark mark-agencias" aria-hidden="true"></span><span>Axof Agencias</span></div>
+      <<%= h %> id="agencias-t" class="sys-title">Tu agencia ordenada adentro y vendiendo afuera.</<%= h %>>
+      <p class="lead">El sistema interno y el catálogo público que ve tu comprador salen de los mismos datos. Cargás un auto una vez y aparece en los dos.</p>
+    </div>
+
+    <div class="split" data-split style="--x:50%">
+      <div class="split-pane split-in" aria-label="Sistema interno">
+        <p class="split-tag">Sistema interno</p>
+        <table class="stock">
+          <thead><tr><th>Auto</th><th>Año</th><th>Precio</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>Toyota Hilux SRV</td><td>2021</td><td>$38.900.000</td><td><span class="st st-ok">Disponible</span></td></tr>
+            <tr><td>Volkswagen Amarok</td><td>2019</td><td>$29.500.000</td><td><span class="st st-res">Reservado</span></td></tr>
+            <tr><td>Fiat Cronos Drive</td><td>2022</td><td>$17.800.000</td><td><span class="st st-ok">Disponible</span></td></tr>
+            <tr><td>Peugeot 208 Feline</td><td>2020</td><td>$16.200.000</td><td><span class="st st-sold">Vendido</span></td></tr>
+            <tr><td>Chevrolet Onix LT</td><td>2021</td><td>$15.400.000</td><td><span class="st st-ok">Disponible</span></td></tr>
+          </tbody>
+        </table>
+        <div class="mini-row"><span>Reservas que vencen esta semana <b>2</b></span><span>Clientes buscando auto <b>7</b></span></div>
+      </div>
+      <div class="split-pane split-out" aria-label="Catálogo público">
+        <p class="split-tag">Lo que ve tu cliente</p>
+        <div class="cars">
+          <div class="car"><div class="car-img"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M8 36h104v-8l-14-4-12-12H40L26 24 12 26z"/><circle cx="32" cy="38" r="8"/><circle cx="90" cy="38" r="8"/></svg></div><b>Toyota Hilux SRV</b><small>2021 · 45.000 km</small><p>$38.900.000</p><span class="car-wa">Consultar</span></div>
+          <div class="car"><div class="car-img"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M8 36h104v-6l-18-6-14-12H46L30 24 12 28z"/><circle cx="32" cy="38" r="8"/><circle cx="90" cy="38" r="8"/></svg></div><b>Fiat Cronos Drive</b><small>2022 · 18.000 km</small><p>$17.800.000</p><span class="car-wa">Consultar</span></div>
+          <div class="car"><div class="car-img"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M10 36h100v-7l-16-5-14-12H44L30 24 14 27z"/><circle cx="32" cy="38" r="8"/><circle cx="90" cy="38" r="8"/></svg></div><b>Chevrolet Onix LT</b><small>2021 · 32.000 km</small><p>$15.400.000</p><span class="car-wa">Consultar</span></div>
+        </div>
+      </div>
+      <div class="split-handle" role="slider" tabindex="0" aria-label="Comparar sistema interno y catálogo público" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-split-handle><span>‹ ›</span></div>
+    </div>
+
+    <%- include('shots', { id: 'shots-agencias', titulo: 'Así se ve en una agencia real', nota: 'Yadon Automotores, de San Fernando del Valle de Catamarca, usa Axof Agencias.', items: [{src:'/img/sistemas/agencias-inicio.webp',alt:'Inicio de Axof Agencias con el resumen del día y accesos a clientes, ventas, autos y reservas',tab:'Inicio',w:1600,h:828},{src:'/img/sistemas/agencias-publicacion.webp',alt:'Creador de publicaciones de Axof Agencias armando una historia de Instagram de una Volkswagen Amarok',tab:'Publicaciones',w:1600,h:836},{src:'/img/sistemas/agencias-preforma.webp',alt:'Preforma de Axof Agencias con forma de pago y opciones de financiación en cuotas',tab:'Preforma',w:1600,h:825},{src:'/img/sistemas/agencias-ingreso.webp',alt:'Pantalla de ingreso de Axof Agencias con el logo de la agencia',tab:'Ingreso',w:1600,h:816}] }) %>
+    <ul class="feat-grid">
+      <li><b>Stock y precios</b>Cada auto con fotos, precio de lista y estado.</li>
+      <li><b>Clientes y seguimiento</b>Consultas, interesados y a quién llamar hoy.</li>
+      <li><b>Reservas y señas</b>Con vencimiento para que no se te pase ninguna.</li>
+      <li><b>Calculadora de financiación</b>Cuotas al instante para mostrarle al cliente.</li>
+      <li><b>Proformas y recibos</b>Con tu logo, listos para imprimir o mandar.</li>
+      <li><b>Publicaciones para Instagram</b>Imágenes armadas con los datos del auto.</li>
+      <li><b>Buscados</b>Los autos que te piden, para avisar cuando entran.</li>
+      <li><b>Catálogo público</b>Tu web de autos, actualizada sola.</li>
+    </ul>
+    <% if (home) { %><div class="actions"><a class="btn btn-line" href="/agencias">Ver todo sobre Axof Agencias</a></div><% } %>
+
+    <%- include('cuentas', { wa: wa, h: 'h3', home: home }) %>
+    </div>
+  </div>
+</section>

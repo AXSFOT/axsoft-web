@@ -1,0 +1,78 @@
+<%
+  var WA_NUM = '5493834755724';
+  var wa = function (t) { return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(t); };
+  settings = (typeof settings !== 'undefined' && settings) ? settings : { anota_destacado: '1', anota_url: '', anota_precio: '5.999' };
+  var destacado = settings.anota_destacado === '1';
+  var site = (typeof site !== 'undefined' && site) ? site : 'https://www.axsfot.com.ar';
+  var url = site + '/' + sis.slug;
+  var faq = sis.faq.map(function (f) { return [f[0], f[1].replace('{precio}', settings.anota_precio)]; });
+  var app = {
+    '@type': 'SoftwareApplication', name: sis.nombre, applicationCategory: sis.categoria, operatingSystem: 'Web, Android, iOS',
+    description: sis.desc, url: url, image: site + '/img/og/' + sis.slug + '.png', inLanguage: 'es-AR',
+    publisher: { '@type': 'Organization', '@id': site + '/#axsoft', name: 'Axsoft', url: site + '/' }
+  };
+  if (sis.slug === 'anota') {
+    app.offers = { '@type': 'Offer', price: String(settings.anota_precio).replace(/\./g, '').replace(',', '.'), priceCurrency: 'ARS', category: 'Suscripción mensual' };
+  }
+  var meta = {
+    title: sis.title, desc: sis.desc, url: url, image: site + '/img/og/' + sis.slug + '.png', themeColor: sis.color,
+    jsonld: [
+      app,
+      { '@type': 'FAQPage', mainEntity: faq.map(function (f) { return { '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } }; }) },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: site + '/' },
+        { '@type': 'ListItem', position: 2, name: sis.nombre, item: url } ] }
+    ]
+  };
+%><!DOCTYPE html>
+<html lang="es-AR" data-theme="<%= sis.theme %>">
+<%- include('partials/head', { meta: meta }) %>
+<body class="page-sis">
+<a class="skip" href="#main">Ir al contenido</a>
+<%- include('partials/header', { home: false, actual: sis.slug, destacado: destacado }) %>
+
+<main id="main">
+<nav class="crumbs wrap" aria-label="Estás en"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page"><%= sis.nombre %></span></nav>
+
+<% if (sis.slug === 'cuentas') { %>
+<section id="cuentas-pag" class="sec sys" data-theme="agencias">
+  <div class="wrap">
+    <%- include('partials/cuentas', { wa: wa, h: 'h1', home: false }) %>
+    <div class="actions"><a class="btn btn-line" href="/agencias">Conocé Axof Agencias</a></div>
+  </div>
+</section>
+<% } else if (sis.slug === 'anota') { %>
+<%- include('partials/anota', { settings: settings, wa: wa, destacado: destacado, h: 'h1', home: false }) %>
+<% } else { %>
+<%- include('partials/' + sis.partial, { wa: wa, h: 'h1', home: false }) %>
+<% } %>
+
+<section class="sec faq-sec" data-theme="<%= sis.theme %>" aria-labelledby="faq-t">
+  <div class="wrap">
+    <h2 id="faq-t" class="big">Preguntas frecuentes sobre <%= sis.nombre %></h2>
+    <div class="faq">
+      <% faq.forEach(function (f) { %>
+        <details><summary><%= f[0] %></summary><p><%= f[1] %></p></details>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-theme="light" aria-labelledby="otros-t">
+  <div class="wrap">
+    <h2 id="otros-t" class="big">Conocé los otros sistemas.</h2>
+    <ul class="sys-index">
+      <% sistemas.filter(function (o) { return o.slug !== sis.slug; }).forEach(function (o) { %>
+        <li><a href="/<%= o.slug %>" style="--c:<%= o.color %>"><%= o.nombre %><small><%= o.corto %></small></a></li>
+      <% }); %>
+      <li><a href="/#medida" style="--c:#12141A">A medida<small>Webs, apps y automatizaciones</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<%- include('partials/contacto', { wa: wa }) %>
+</main>
+
+<%- include('partials/footer', { wa: wa }) %>
+</body>
+</html>

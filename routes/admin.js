@@ -41,6 +41,9 @@ const removeLocalImage = (img) => {
 };
 
 module.exports = function (db) {
+  // El panel no aparece en Google
+  router.use((req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
+
 
   // ---- login ----
   router.get('/login', (req, res) => {

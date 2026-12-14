@@ -1,0 +1,62 @@
+<!-- ===================== AXSOFT GESTIÓN ===================== -->
+<section id="gestion" class="sec sys" data-theme="gestion" aria-labelledby="gestion-t">
+  <div class="wrap">
+    <div class="sys-head">
+      <div class="sys-brand"><span class="mark mark-gestion" aria-hidden="true"></span><span>Axsoft Gestión</span></div>
+      <<%= h %> id="gestion-t" class="sys-title">Vendé, facturá y controlá tu stock. Sea el rubro que sea.</<%= h %>>
+    </div>
+
+    <div class="pos-wrap">
+      <div class="pos-controls">
+        <p class="ctl-label" id="rubro-l">Elegí tu rubro y mirá cómo queda</p>
+        <div class="chips" role="radiogroup" aria-labelledby="rubro-l" data-rubros>
+          <button type="button" role="radio" aria-checked="true" data-r="kiosco">Kiosco</button>
+          <button type="button" role="radio" aria-checked="false" data-r="almacen">Almacén</button>
+          <button type="button" role="radio" aria-checked="false" data-r="ferreteria">Ferretería</button>
+          <button type="button" role="radio" aria-checked="false" data-r="polirrubro">Polirrubro</button>
+          <button type="button" role="radio" aria-checked="false" data-r="ropa">Ropa</button>
+          <button type="button" role="radio" aria-checked="false" data-r="libreria">Librería</button>
+        </div>
+        <label class="switch">
+          <input type="checkbox" data-distri>
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span><b>Modo distribuidora</b><small>Listas mayoristas, remitos, pedidos y proveedores</small></span>
+        </label>
+      </div>
+
+      <div class="win" data-pos>
+        <div class="win-bar"><i></i><i></i><i></i><span data-pos-title>Punto de venta · Kiosco</span></div>
+        <div class="win-tabs" data-pos-tabs>
+          <span class="on">Vender</span><span>Stock</span><span>Clientes</span><span class="d">Remitos</span><span class="d">Pedidos</span><span class="d">Proveedores</span>
+        </div>
+        <div class="win-body">
+          <div class="pos-list" data-pos-list></div>
+          <div class="pos-ticket">
+            <p class="pt-h">Venta actual <span data-pos-list-name>Lista minorista</span></p>
+            <ul data-pos-ticket><li class="empty">Tocá un producto para sumarlo</li></ul>
+            <p class="pt-total">Total <b data-pos-total>$0</b></p>
+            <button type="button" class="pt-btn" data-pos-bill>Facturar</button>
+            <p class="pt-ok" data-pos-ok role="status"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <%- include('shots', { id: 'shots-gestion', titulo: 'Así se ve en un negocio real', nota: 'Ferretería ALI-JAV usa Axsoft Gestión. Los montos del tablero están difuminados para cuidar sus datos.', items: [{src:'/img/sistemas/gestion-venta.webp',alt:'Punto de venta de Axsoft Gestión con productos de ferretería, stock y listas minorista, mayorista y tarjeta',tab:'Punto de venta',w:1600,h:820},{src:'/img/sistemas/gestion-tablero.webp',alt:'Tablero de Axsoft Gestión con ventas del año, ventas por día y pulso del mes',tab:'Tablero',w:1600,h:818},{src:'/img/sistemas/gestion-ingreso.webp',alt:'Pantalla de ingreso de Axsoft Gestión con la foto y el logo del negocio',tab:'Ingreso con tu marca',w:1600,h:816}] }) %>
+    <ul class="feat-grid">
+      <li><b>Facturación electrónica ARCA</b>Facturas A, B y C con CAE, también de servicios.</li>
+      <li><b>Stock y vencimientos</b>Lotes, alertas y productos que no se venden hace 45 días.</li>
+      <li><b>Cuentas corrientes</b>Sabé quién te debe y cuánto, sin cuaderno.</li>
+      <li><b>Presupuestos y remitos</b>Los armás en segundos y los imprimís o mandás.</li>
+      <li><b>Vidriera online</b>Tu catálogo con carrito para que te pidan por WhatsApp.</li>
+      <li><b>Varias sucursales</b>Cada local con su caja y su stock.</li>
+      <li><b>Vendedores con PIN</b>Cada venta queda a nombre de quien atendió.</li>
+      <li><b>Copias automáticas</b>Tus datos guardados todos los días.</li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn-solid" href="<%= wa('Hola! Quiero ver una demo de Axsoft Gestión') %>" target="_blank" rel="noopener">Pedir una demo</a>
+    <% if (home) { %>
+      <a class="btn btn-line" href="/gestion">Ver todo sobre Axsoft Gestión</a><% } %>
+    </div>
+  </div>
+</section>

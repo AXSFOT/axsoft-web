@@ -2,7 +2,7 @@
   <div class="wrap sys-grid">
     <div class="sys-copy">
       <div class="sys-brand"><img src="/img/anota/icon.svg" alt="" width="44" height="44"><span>Anotá</span><% if (destacado) { %><em class="badge">Nuevo</em><% } %></div>
-      <h2 id="anota-t" class="sys-title">Tus gastos y tu agenda, con solo hablar.</h2>
+      <<%= h %> id="anota-t" class="sys-title">Tus gastos y tu agenda, con solo hablar.</<%= h %>>
       <p class="lead">Decí lo que gastaste o lo que tenés que hacer. Anotá lo entiende, te muestra lo que guardó y te avisa antes de cada compromiso.</p>
 
       <div class="voice" data-voice>
@@ -33,6 +33,7 @@
       <div class="actions">
         <a class="btn btn-solid" href="<%= settings.anota_url || wa('Hola! Quiero probar Anotá') %>" target="_blank" rel="noopener">Probar Anotá gratis</a>
         <a class="btn btn-line" href="<%= wa('Hola! Tengo una consulta sobre Anotá') %>" target="_blank" rel="noopener">Hacer una consulta</a>
+        <% if (home) { %><a class="btn btn-line" href="/anota">Ver todo sobre Anotá</a><% } %>
       </div>
     </div>
 

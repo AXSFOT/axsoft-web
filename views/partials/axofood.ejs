@@ -1,0 +1,38 @@
+<!-- ===================== AXOFOOD ===================== -->
+<section id="axofood" class="sec sys" data-theme="food" aria-labelledby="food-t">
+  <div class="wrap">
+    <div class="sys-head">
+      <div class="sys-brand"><span class="mark mark-food" aria-hidden="true"></span><span>AxoFood</span></div>
+      <<%= h %> id="food-t" class="sys-title">De la mesa a la cocina sin papelitos.</<%= h %>>
+      <p class="lead">Para restaurantes con mozos o para hamburgueserías y rotiserías que trabajan en mostrador. El pedido llega a la cocina, se ve cuánto lleva esperando y el cliente retira con su número.</p>
+    </div>
+
+    <div class="kds-ctl">
+      <div class="seg" role="radiogroup" aria-label="Modo de trabajo" data-food-mode>
+        <button type="button" role="radio" aria-checked="true" data-m="salon">Salón con mesas</button>
+        <button type="button" role="radio" aria-checked="false" data-m="mostrador">Mostrador con turnos</button>
+      </div>
+    </div>
+    <div class="kds" data-kds>
+      <div class="kds-col"><p>Nuevos</p><div data-col="0"></div></div>
+      <div class="kds-col"><p>Preparando</p><div data-col="1"></div></div>
+      <div class="kds-col"><p>Listos</p><div data-col="2"></div></div>
+    </div>
+    <p class="kds-legend"><span class="lg g"></span>a tiempo <span class="lg a"></span>más de 5 min <span class="lg r"></span>más de 10 min</p>
+
+    <%- include('shots', { id: 'shots-food', titulo: 'Pantallas reales de AxoFood', nota: '', items: [{src:'/img/sistemas/axofood-caja.webp',alt:'Caja de AxoFood con productos, pedido actual, para llevar o en el local y forma de pago',tab:'Caja',w:1600,h:759},{src:'/img/sistemas/axofood-carta.webp',alt:'Editor de la carta digital de AxoFood con vista previa en el celular',tab:'Carta digital',w:1600,h:757}] }) %>
+    <ul class="feat-grid">
+      <li><b>Mesas y mozos</b>Abrís la mesa, cargás el pedido y va directo a cocina.</li>
+      <li><b>Mostrador con número</b>Turnos #001, #002… y pantalla de avisos para la tele.</li>
+      <li><b>Pantalla de cocina</b>Semáforo por minutos y pedidos que se arrastran.</li>
+      <li><b>Carta digital con QR</b>Se arma sola desde tus productos.</li>
+      <li><b>Dos tickets</b>Uno para el cliente y otro para la cocina, sin precios.</li>
+      <li><b>Ventas y horas pico</b>Qué se vende, cuándo y quién atendió.</li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn-solid" href="<%= wa('Hola! Quiero ver una demo de AxoFood') %>" target="_blank" rel="noopener">Pedir una demo</a>
+    <% if (home) { %>
+      <a class="btn btn-line" href="/axofood">Ver todo sobre AxoFood</a><% } %>
+    </div>
+  </div>
+</section>

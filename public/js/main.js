@@ -54,7 +54,7 @@
         if (metaTheme) metaTheme.setAttribute('content', themeColor[t] || '#F4F6FA');
       }
       if (top) top.classList.toggle('scrolled', window.scrollY > 20);
-      if (waFloat && hero) waFloat.classList.toggle('show', hero.getBoundingClientRect().bottom < window.innerHeight * 0.4);
+      if (waFloat) waFloat.classList.toggle('show', !hero || hero.getBoundingClientRect().bottom < window.innerHeight * 0.4);
       steps();
     });
   }

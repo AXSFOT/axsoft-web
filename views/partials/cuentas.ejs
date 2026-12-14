@@ -1,0 +1,32 @@
+    <div id="cuentas" class="cuentas" aria-labelledby="cuentas-t">
+      <div class="cuentas-copy">
+        <p class="plus">Se suma a Agencias</p>
+        <<%= h %> id="cuentas-t" class="cuentas-t">Axof Cuentas</<%= h %>>
+        <p>Las cuentas corrientes de cada cliente de tu agencia en un solo lugar. Es un sistema aparte, con su propia base de datos: lo sumás cuando lo necesitás y trabaja junto con Agencias.</p>
+        <ul class="feats">
+          <li>Cuenta corriente por cliente</li>
+          <li>Órdenes de pago</li>
+          <li>Recibos al instante</li>
+          <li>Historial de facturación</li>
+          <li>Saldos y cuotas al día</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-solid" href="<%= wa('Hola! Quiero saber más de Axof Agencias y Axof Cuentas') %>" target="_blank" rel="noopener">Pedir una demo</a>
+          <% if (home) { %><a class="btn btn-line" href="/cuentas">Ver todo sobre Axof Cuentas</a><% } %>
+        </div>
+      </div>
+      <div class="ledger" data-ledger>
+        <div class="ledger-h">
+          <div><b>Martín Gómez</b><small>Toyota Hilux SRV 2021</small></div>
+          <div class="ledger-bal"><small>Saldo</small><b data-ledger-bal>$12.400.000</b></div>
+        </div>
+        <ul data-ledger-rows>
+          <li data-amt="0"><span>Venta registrada</span><em>Factura 0003-00000187</em><b>$12.400.000</b></li>
+          <li data-amt="-4000000"><span>Recibo 0012</span><em>Entrega en efectivo</em><b>-$4.000.000</b></li>
+          <li data-amt="-2500000"><span>Orden de pago 0045</span><em>Transferencia</em><b>-$2.500.000</b></li>
+          <li data-amt="-650000"><span>Recibo 0013</span><em>Cuota 1 de 12</em><b>-$650.000</b></li>
+          <li data-amt="-650000"><span>Recibo 0014</span><em>Cuota 2 de 12</em><b>-$650.000</b></li>
+        </ul>
+        <p class="ledger-f">Recibo 0014 emitido y enviado por WhatsApp</p>
+      </div>
+

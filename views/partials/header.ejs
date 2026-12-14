@@ -1,0 +1,16 @@
+<header class="top" data-top>
+  <div class="wrap top-in">
+    <a href="<%= home ? '#inicio' : '/' %>" class="logo" aria-label="Axsoft, inicio">
+      <img class="logo-mark" src="/img/axsoft-icon-64.png" alt="" width="32" height="32">axsoft
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <% var navSis = destacado ? ['anota','gestion','agencias','axofood'] : ['gestion','agencias','axofood','anota'];
+         var navNom = { anota: 'Anotá', gestion: 'Gestión', agencias: 'Agencias', axofood: 'AxoFood' };
+         navSis.forEach(function (s) { %><a href="<%= home ? '#' + s : '/' + s %>"<% if (actual === s) { %> aria-current="page"<% } %>><%= navNom[s] %></a>
+      <% }); %><a href="<%= home ? '#medida' : '/#medida' %>">A medida</a>
+      <a href="<%= home ? '#abono' : '/#abono' %>">Armá tu abono</a>
+      <a href="#contacto" class="nav-cta">Hablemos</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-menu><span></span><span></span><b class="sr">Menú</b></button>
+  </div>
+</header>
